@@ -1,0 +1,19 @@
+services:
+  owrx:
+    image: 'slechev/openwebrxplus-softmbe:latest'
+    container_name: owrx-mbe
+    restart: always
+    ports:
+      - '8073:8073'
+    environment:
+      TZ: Europe/Istanbul
+      OPENWEBRX_ADMIN_USER: myuser
+      OPENWEBRX_ADMIN_PASSWORD: password
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
+    volumes:
+      - ./etc:/etc/openwebrx
+      - ./var:/var/lib/openwebrx
+      - ./plugins:/usr/lib/python3/dist-packages/htdocs/plugins
+    tmpfs:
+      - /tmp:mode=1777
